@@ -1,0 +1,559 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Happy Birthday Anam</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+/* Layout: a single celebratory card-world — big name hero, interactive cake, a letter, a wish jar. Deliberately one light, festive theme. */
+:root{
+  --blush:#FBE1E2;
+  --paper:#FFF8F5;
+  --wine:#7A1235;
+  --ink:#2B1320;
+  --muted:#85566A;
+  --rose:#E0446A;
+  --pink:#F6A9BA;
+  --marigold:#F4A62A;
+  --mint:#6CC6AE;
+  --sky:#8BB8F0;
+  --line:#EBC9C6;
+  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-hand:"Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --f-body:"DM Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--blush);
+  background-image:radial-gradient(circle at 1px 1px, rgba(122,31,69,.09) 1px, transparent 0);
+  background-size:22px 22px;
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+.wrap{
+  max-width:1040px;margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:6px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding-block:56px 40px;overflow:hidden}
+.balloons{position:absolute;inset:0;pointer-events:none;z-index:0}
+.balloon{
+  position:absolute;bottom:-160px;border:0;padding:0;background:none;line-height:1;
+  font-family:system-ui, sans-serif;
+  pointer-events:auto;animation:rise linear infinite;
+  filter:drop-shadow(0 6px 10px rgba(122,18,53,.25));
+}
+.balloon.popped{animation:pop .25s ease-out forwards}
+@keyframes rise{
+  0%{transform:translate(0,0) rotate(-4deg)}
+  50%{transform:translate(18px,-60vh) rotate(4deg)}
+  100%{transform:translate(-10px,-130vh) rotate(-3deg)}
+}
+@keyframes pop{to{transform:scale(1.6);opacity:0}}
+
+.hero-inner{position:relative;z-index:1;display:grid;gap:22px;justify-items:start}
+.hb{
+  font-family:var(--f-hand);font-weight:700;color:var(--rose);
+  font-size:clamp(2.4rem, 7vw, 4.2rem);line-height:1;transform:rotate(-4deg);
+  margin:0 0 -0.35em .1em;
+}
+.name{
+  font-family:var(--f-display);font-weight:800;letter-spacing:-.04em;
+  font-size:clamp(5.5rem, 24vw, 15rem);line-height:.82;margin:0;color:var(--wine);
+  position:relative;
+}
+.name .letter{display:inline-block;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.name .letter:hover{transform:translateY(-10px) rotate(-6deg);color:var(--rose)}
+.name .dot{color:var(--marigold)}
+.stamp{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--paper);border:2px dashed var(--wine);border-radius:14px;
+  padding:10px 18px;transform:rotate(1.5deg);
+}
+.stamp b{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--wine);font-variant-numeric:tabular-nums}
+.stamp span{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);line-height:1.3}
+
+.count-block{display:grid;gap:10px;margin-top:6px}
+.count-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:600}
+.count{display:flex;gap:10px;flex-wrap:wrap}
+.unit{
+  min-width:78px;background:var(--wine);color:var(--paper);border-radius:14px;
+  padding:10px 12px 8px;text-align:center;
+}
+.unit b{display:block;font-family:var(--f-display);font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
+.unit small{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;opacity:.8}
+.today-banner{
+  font-family:var(--f-display);font-weight:700;font-size:clamp(1.4rem,4vw,2rem);color:var(--ink);
+  background:var(--marigold);padding:8px 18px;border-radius:999px;transform:rotate(-1deg);
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{
+  border:2px solid var(--ink);background:var(--ink);color:var(--paper);
+  padding:12px 22px;border-radius:999px;font-weight:700;
+  box-shadow:4px 4px 0 var(--rose);transition:transform .15s, box-shadow .15s;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rose)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--rose)}
+.btn.ghost{background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--marigold)}
+.btn.ghost:hover{box-shadow:6px 6px 0 var(--marigold)}
+.hint{font-size:.85rem;color:var(--muted)}
+
+/* ---------- Sections ---------- */
+section{padding-block:48px}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.16em;color:var(--rose);font-weight:700;margin:0 0 6px}
+h2{font-family:var(--f-display);font-weight:800;letter-spacing:-.02em;font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0 0 12px;color:var(--wine);text-wrap:balance}
+.lede{max-width:56ch;color:var(--muted);margin:0}
+
+/* ---------- Cake ---------- */
+.cake-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cake-stage{display:flex;justify-content:center;padding-top:30px}
+.cake{position:relative;width:min(320px, 100%);display:flex;flex-direction:column;align-items:center}
+.candles{display:flex;gap:22px;height:96px;align-items:flex-end;position:relative;z-index:3;margin-bottom:-4px}
+.candle{
+  position:relative;width:16px;height:60px;border:0;padding:0;border-radius:4px 4px 2px 2px;
+  background:repeating-linear-gradient(135deg,var(--paper) 0 6px,var(--rose) 6px 12px);
+  box-shadow:inset -3px 0 0 rgba(0,0,0,.08);
+}
+.candle::before{content:"";position:absolute;left:50%;top:-8px;width:2px;height:9px;background:var(--ink);transform:translateX(-50%)}
+.flame{
+  position:absolute;left:50%;top:-36px;width:16px;height:28px;margin-left:-8px;
+  background:radial-gradient(ellipse at 50% 75%, #fff 0 18%, #FFE07A 30%, var(--marigold) 60%, rgba(238,111,140,.0) 75%);
+  border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+  transform-origin:50% 90%;
+  animation:flicker 1.1s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 10px rgba(244,166,42,.85));
+}
+.candle:nth-child(2) .flame{animation-delay:-.3s}
+.candle:nth-child(3) .flame{animation-delay:-.6s}
+.candle:nth-child(4) .flame{animation-delay:-.15s}
+.candle:nth-child(5) .flame{animation-delay:-.45s}
+@keyframes flicker{
+  0%{transform:scale(1,1) rotate(-2deg)}
+  50%{transform:scale(.92,1.08) rotate(2deg)}
+  100%{transform:scale(1.04,.95) rotate(-1deg)}
+}
+.candle.out .flame{animation:none;opacity:0;transform:scale(.2);transition:opacity .25s, transform .25s}
+.smoke{position:absolute;left:50%;top:-14px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:rgba(133,86,106,.35);opacity:0;pointer-events:none}
+.candle.out .smoke{animation:smoke 1.4s ease-out forwards}
+@keyframes smoke{0%{opacity:.8;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(3)}}
+
+.tier{position:relative;border-radius:14px 14px 10px 10px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.06)}
+.tier::before{ /* icing drips */
+  content:"";position:absolute;left:0;right:0;top:0;height:26px;border-radius:14px 14px 0 0;
+  background:
+    radial-gradient(circle at 10px 18px, var(--paper) 9px, transparent 10px) 0 0/28px 30px repeat-x,
+    linear-gradient(var(--paper),var(--paper)) 0 0/100% 14px no-repeat;
+}
+.t1{width:46%;height:62px;background:var(--pink);z-index:2}
+.t2{width:72%;height:76px;background:var(--rose);z-index:1;margin-top:-2px}
+.t3{width:100%;height:92px;background:var(--wine);margin-top:-2px;display:grid;place-items:center}
+.t3 .cake-name{font-family:var(--f-hand);font-weight:700;font-size:2.4rem;color:var(--marigold);padding-top:14px}
+.sprinkles{position:absolute;inset:26px 8px 10px;pointer-events:none;
+  background:
+   radial-gradient(circle, var(--marigold) 2px, transparent 2.5px) 0 0/34px 22px,
+   radial-gradient(circle, var(--paper) 1.6px, transparent 2px) 17px 11px/34px 22px;
+  opacity:.75}
+.plate{width:118%;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--line);margin-top:-6px}
+.cake-status{font-family:var(--f-hand);font-size:1.9rem;color:var(--wine);min-height:1.4em;margin:18px 0 0;line-height:1.1}
+.cake-copy .actions{margin-top:18px}
+
+/* ---------- Letter ---------- */
+.letter-card{
+  background:var(--paper);border-radius:6px;padding:clamp(24px,5vw,56px);
+  max-width:760px;margin:0 auto;position:relative;
+  box-shadow:0 1px 0 var(--line), 0 24px 50px -28px rgba(122,31,69,.45);
+  background-image:repeating-linear-gradient(transparent 0 35px, var(--line) 35px 36px);
+  background-position:0 calc(clamp(24px,5vw,56px) + 6px);
+}
+.letter-card::before{ /* tape */
+  content:"";position:absolute;top:-14px;left:50%;width:120px;height:28px;
+  background:rgba(244,166,42,.55);transform:translateX(-50%) rotate(-2deg);
+}
+.letter-card p{font-family:var(--f-hand);font-size:1.6rem;line-height:36px;margin:0 0 36px;color:var(--ink)}
+.letter-card p:last-child{margin-bottom:0}
+.letter-card .sign{color:var(--wine);font-weight:700;text-align:right}
+
+/* ---------- Wish jar ---------- */
+.jar-grid{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.jar{
+  width:180px;height:220px;border:0;padding:0;position:relative;background:none;
+  transition:transform .2s;
+}
+.jar:hover{transform:rotate(-3deg)}
+.jar.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
+.jar-lid{position:absolute;top:0;left:30px;right:30px;height:26px;background:var(--wine);border-radius:8px}
+.jar-body{
+  position:absolute;top:22px;left:10px;right:10px;bottom:0;border-radius:28px 28px 36px 36px;
+  background:rgba(255,248,244,.75);border:3px solid var(--wine);overflow:hidden;
+}
+.paper{position:absolute;width:30px;height:18px;border-radius:3px}
+.wish-out{
+  background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:24px 26px;
+  box-shadow:6px 6px 0 var(--pink);min-height:150px;display:grid;align-content:center;gap:8px;
+}
+.wish-out .num{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.wish-out q{font-family:var(--f-display);font-size:clamp(1.3rem,3vw,1.75rem);font-weight:600;line-height:1.25;color:var(--wine);quotes:"\201C" "\201D";text-wrap:balance}
+.wish-out q.fade{animation:fadeUp .4s ease-out}
+@keyframes fadeUp{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+footer{padding-block:40px 56px;text-align:center;color:var(--muted);font-size:.9rem}
+footer .big{font-family:var(--f-hand);font-size:2.2rem;color:var(--wine);display:block;line-height:1.1}
+
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+@media (max-width:720px){
+  .cake-grid,.jar-grid{grid-template-columns:1fr;gap:24px}
+  .jar{margin:0 auto}
+  .cake-copy{text-align:left}
+  .unit{min-width:66px}
+  .unit b{font-size:1.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .balloon{animation:none;bottom:auto}
+  .flame{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="balloons" id="balloons" aria-hidden="false"></div>
+  <div class="wrap hero-inner">
+    <p class="hb">Happy Birthday, my love</p>
+    <h1 class="name" id="name" aria-label="Anam">Anam<span class="dot">.</span></h1>
+    <div class="stamp" aria-label="28 November">
+      <b>28.11</b>
+      <span>November<br>the day you arrived</span>
+    </div>
+
+    <div class="count-block" id="countBlock">
+      <div class="count-label" id="countLabel">Your birthday starts in</div>
+      <div class="count" id="count" role="timer" aria-live="off">
+        <div class="unit"><b id="cd-d">0</b><small>days</small></div>
+        <div class="unit"><b id="cd-h">00</b><small>hours</small></div>
+        <div class="unit"><b id="cd-m">00</b><small>mins</small></div>
+        <div class="unit"><b id="cd-s">00</b><small>secs</small></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="celebrateBtn" type="button">Celebrate you</button>
+      <button class="btn ghost" id="songBtn" type="button" aria-pressed="false">Play the birthday song</button>
+    </div>
+    <p class="hint">Tap the floating hearts. Each one is full of love.</p>
+  </div>
+</header>
+
+<main>
+  <section id="cake-section">
+    <div class="wrap cake-grid">
+      <div class="cake-stage">
+        <div class="cake" id="cake">
+          <div class="candles" id="candles">
+            <button class="candle" type="button" aria-label="Blow out candle 1"><span class="flame"></span><span class="smoke"></span></button>
+            <button class="candle" type="button" aria-label="Blow out candle 2"><span class="flame"></span><span class="smoke"></span></button>
+            <button class="candle" type="button" aria-label="Blow out candle 3"><span class="flame"></span><span class="smoke"></span></button>
+            <button class="candle" type="button" aria-label="Blow out candle 4"><span class="flame"></span><span class="smoke"></span></button>
+            <button class="candle" type="button" aria-label="Blow out candle 5"><span class="flame"></span><span class="smoke"></span></button>
+          </div>
+          <div class="tier t1"><div class="sprinkles"></div></div>
+          <div class="tier t2"><div class="sprinkles"></div></div>
+          <div class="tier t3"><span class="cake-name">Anam</span></div>
+          <div class="plate"></div>
+        </div>
+      </div>
+      <div class="cake-copy">
+        <p class="eyebrow">Make a wish</p>
+        <h2>Close your eyes, my love, and make a wish</h2>
+        <p class="lede">Tap each flame to blow it out. Whatever you wish for, I hope I'm right beside you when it comes true.</p>
+        <p class="cake-status" id="cakeStatus" aria-live="polite">5 candles still glowing</p>
+        <div class="actions">
+          <button class="btn ghost" id="relightBtn" type="button">Light them again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="letter">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">From my heart</p>
+      <h2 style="text-align:center;margin-bottom:36px">A love letter for you</h2>
+      <div class="letter-card">
+        <p>My dearest Anam,</p>
+        <p>Happy birthday, my love. Of all the days in the year, this one is my favourite, because it's the day the world got you.</p>
+        <p>You make ordinary moments feel like magic. Your smile is my favourite place, your laugh is my favourite sound, and your heart is the kindest I have ever known.</p>
+        <p>Thank you for every memory we've made, and for all the ones still waiting for us. I can't wait to spend this year, and every year after, by your side.</p>
+        <p class="sign">Forever yours ♡</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="wishes">
+    <div class="wrap jar-grid">
+      <button class="jar" id="jar" type="button" aria-label="Shake the love jar to pull out a reason">
+        <span class="jar-lid"></span>
+        <span class="jar-body" id="jarBody"></span>
+      </button>
+      <div>
+        <p class="eyebrow">The love jar</p>
+        <h2>Reasons I love you</h2>
+        <div class="wish-out" aria-live="polite">
+          <span class="num" id="wishNum">Reason 1 of 12</span>
+          <q id="wishText">The way your eyes light up when you laugh.</q>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="big">Happy birthday, my love</span>
+  28 November · made with all my heart for Anam
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLORS = ['#E0446A','#F6A9BA','#F4A62A','#7A1235','#FF7A94','#FFF8F5'];
+
+  /* ---------- Name letters ---------- */
+  var nameEl = document.getElementById('name');
+  nameEl.innerHTML = 'Anam'.split('').map(function(ch){
+    return '<span class="letter" aria-hidden="true">'+ch+'</span>';
+  }).join('') + '<span class="dot" aria-hidden="true">.</span>';
+
+  /* ---------- Confetti ---------- */
+  var canvas = document.getElementById('confetti');
+  var ctx = canvas.getContext('2d');
+  var parts = [], running = false, dpr = 1;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize(); addEventListener('resize', resize);
+  function burst(x, y, n, spread){
+    n = reduce ? Math.min(n, 30) : n;
+    for (var i=0;i<n;i++){
+      var a = Math.random()*Math.PI*2, s = (spread||8)*(0.4+Math.random());
+      parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,
+        w:6+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,
+        c:COLORS[(Math.random()*COLORS.length)|0],round:Math.random()<.2,heart:Math.random()<.45,life:0});
+    }
+    if (!running){ running = true; requestAnimationFrame(tick); }
+  }
+  function rain(){
+    for (var i=0;i<6;i++){
+      setTimeout(function(){ burst(Math.random()*innerWidth, -20, 40, 5); }, i*180);
+    }
+    burst(innerWidth/2, innerHeight/3, 120, 11);
+  }
+  function tick(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    for (var i=parts.length-1;i>=0;i--){
+      var p = parts[i];
+      p.vy += 0.25; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+      if (p.y > innerHeight+40 || p.life > 400){ parts.splice(i,1); continue; }
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      if (p.heart){
+        var s = p.w*1.6; ctx.translate(0,-s/2); ctx.beginPath();
+        ctx.moveTo(0,s*0.3);
+        ctx.bezierCurveTo(0,0,-s*0.5,0,-s*0.5,s*0.3);
+        ctx.bezierCurveTo(-s*0.5,s*0.6,0,s*0.75,0,s);
+        ctx.bezierCurveTo(0,s*0.75,s*0.5,s*0.6,s*0.5,s*0.3);
+        ctx.bezierCurveTo(s*0.5,0,0,0,0,s*0.3);
+        ctx.fill();
+      }
+      else if (p.round){ ctx.beginPath(); ctx.arc(0,0,p.w/2,0,Math.PI*2); ctx.fill(); }
+      else { ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.life/8))+2); }
+      ctx.restore();
+    }
+    if (parts.length) requestAnimationFrame(tick);
+    else { running = false; ctx.clearRect(0,0,innerWidth,innerHeight); }
+  }
+
+  /* ---------- Balloons ---------- */
+  var bWrap = document.getElementById('balloons');
+  var bColors = ['#E0446A','#F6A9BA','#7A1235','#FF7A94','#F4A62A'];
+  function makeBalloon(i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'balloon';
+    b.setAttribute('aria-label','Pop heart');
+    b.textContent = '♥';
+    var size = 44 + Math.random()*40;
+    b.style.fontSize = size+'px';
+    b.style.left = (4 + Math.random()*88) + '%';
+    b.style.color = bColors[i % bColors.length];
+    b.style.animationDuration = (12 + Math.random()*10) + 's';
+    b.style.animationDelay = (-Math.random()*20) + 's';
+    if (reduce){ b.style.top = (10 + Math.random()*60) + '%'; }
+    b.addEventListener('click', function(e){
+      var r = b.getBoundingClientRect();
+      burst(r.left + r.width/2, r.top + r.height/2, 40, 7);
+      b.classList.add('popped');
+      setTimeout(function(){ b.remove(); makeBalloon(i); }, 900);
+    });
+    bWrap.appendChild(b);
+  }
+  var bCount = innerWidth < 600 ? 6 : 10;
+  for (var i=0;i<bCount;i++) makeBalloon(i);
+
+  /* ---------- Countdown ---------- */
+  function pad(n){ return (n<10?'0':'')+n; }
+  var label = document.getElementById('countLabel');
+  var countEl = document.getElementById('count');
+  var celebratedToday = false;
+  function phase(now){
+    var y = now.getFullYear();
+    var start = new Date(y, 10, 28), end = new Date(y, 10, 29);
+    if (now < start) return {mode:'before', target:start};
+    if (now < end) return {mode:'today', target:end};
+    return {mode:'after', target:new Date(y+1, 10, 28)};
+  }
+  function update(){
+    var now = new Date(), ph = phase(now);
+    var diff = Math.max(0, ph.target - now);
+    var d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24,
+        m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+    document.getElementById('cd-s').textContent = pad(s);
+    if (ph.mode === 'before'){
+      label.textContent = 'Your birthday starts in';
+    } else if (ph.mode === 'today'){
+      label.innerHTML = '<span class="today-banner">Happy birthday, my love. Today is all yours!</span>';
+      label.style.textTransform = 'none'; label.style.letterSpacing = '0';
+      if (!celebratedToday){ celebratedToday = true; setTimeout(rain, 500); }
+      countEl.hidden = true;
+    } else {
+      label.textContent = 'Counting down to your next birthday';
+    }
+  }
+  update(); setInterval(update, 1000);
+
+  document.getElementById('celebrateBtn').addEventListener('click', rain);
+
+  /* ---------- Birthday song (Web Audio) ---------- */
+  var songBtn = document.getElementById('songBtn');
+  var audioCtx = null, playing = false, stopTimer = null, nodes = [];
+  var N = {G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+  var tune = [
+    ['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],
+    ['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
+    ['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],
+    ['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]
+  ];
+  function playSong(){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }catch(e){ songBtn.textContent = 'Sound isn’t available here'; return; }
+    var beat = 0.42, t = audioCtx.currentTime + 0.08;
+    nodes = [];
+    for (var i=0;i<tune.length;i++){
+      var f = N[tune[i][0]], dur = tune[i][1]*beat;
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.22, t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+dur*0.95);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(t); o.stop(t+dur);
+      nodes.push(o);
+      t += dur;
+    }
+    playing = true; songBtn.textContent = 'Stop the song'; songBtn.setAttribute('aria-pressed','true');
+    stopTimer = setTimeout(endSong, (t - audioCtx.currentTime)*1000 + 100);
+  }
+  function endSong(){
+    for (var i=0;i<nodes.length;i++){ try{ nodes[i].stop(); }catch(e){} }
+    nodes = []; playing = false; clearTimeout(stopTimer);
+    songBtn.textContent = 'Play the birthday song'; songBtn.setAttribute('aria-pressed','false');
+  }
+  songBtn.addEventListener('click', function(){ playing ? endSong() : playSong(); });
+
+  /* ---------- Cake ---------- */
+  var candles = document.querySelectorAll('.candle');
+  var status = document.getElementById('cakeStatus');
+  function refreshCake(){
+    var lit = 0;
+    for (var i=0;i<candles.length;i++){ if (!candles[i].classList.contains('out')) lit++; }
+    if (lit === 0){
+      status.textContent = 'Wish made. I love you, Anam.';
+      var r = document.getElementById('cake').getBoundingClientRect();
+      burst(r.left + r.width/2, r.top + 40, 160, 12);
+    } else {
+      status.textContent = lit + (lit === 1 ? ' candle' : ' candles') + ' still glowing';
+    }
+  }
+  for (var c=0;c<candles.length;c++){
+    candles[c].addEventListener('click', function(){
+      if (this.classList.contains('out')) return;
+      this.classList.add('out');
+      this.setAttribute('aria-label','Candle blown out');
+      refreshCake();
+    });
+  }
+  document.getElementById('relightBtn').addEventListener('click', function(){
+    for (var i=0;i<candles.length;i++){
+      candles[i].classList.remove('out');
+      candles[i].setAttribute('aria-label','Blow out candle '+(i+1));
+    }
+    refreshCake();
+  });
+
+  /* ---------- Wish jar ---------- */
+  var wishes = [
+    'The way your eyes light up when you laugh.',
+    'You make even the most ordinary day feel special.',
+    'Your kindness, to everyone, every single time.',
+    'How you always know exactly what to say when I need it most.',
+    'Your smile. Honestly, it’s my favourite thing in the world.',
+    'The little things you remember that nobody else would.',
+    'You believe in me, even on the days I don’t.',
+    'Every conversation with you feels like coming home.',
+    'The way you care so deeply about the people you love.',
+    'You make me want to be a better person.',
+    'All the silly moments that only make sense to the two of us.',
+    'Because you’re you, and that will always be enough.'
+  ];
+  var jar = document.getElementById('jar');
+  var jarBody = document.getElementById('jarBody');
+  for (var p=0;p<16;p++){
+    var s = document.createElement('span');
+    s.className = 'paper';
+    s.style.background = COLORS[p % 4];
+    s.style.left = (8 + Math.random()*110) + 'px';
+    s.style.bottom = (6 + Math.floor(p/4)*20 + Math.random()*8) + 'px';
+    s.style.transform = 'rotate(' + (Math.random()*80-40) + 'deg)';
+    jarBody.appendChild(s);
+  }
+  var idx = 0;
+  var wText = document.getElementById('wishText'), wNum = document.getElementById('wishNum');
+  jar.addEventListener('click', function(){
+    var next;
+    do { next = Math.floor(Math.random()*wishes.length); } while (next === idx);
+    idx = next;
+    jar.classList.remove('shake'); void jar.offsetWidth; jar.classList.add('shake');
+    wText.classList.remove('fade'); void wText.offsetWidth; wText.classList.add('fade');
+    wText.textContent = wishes[idx];
+    wNum.textContent = 'Reason ' + (idx+1) + ' of ' + wishes.length;
+    var r = jar.getBoundingClientRect();
+    burst(r.left + r.width/2, r.top + 20, 30, 6);
+  });
+})();
+</script>
+
+</body></html>
